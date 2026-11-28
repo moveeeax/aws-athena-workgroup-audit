@@ -1,0 +1,6 @@
+{
+  "Buckets": [
+    {"Name": "some-bucket", "CreationDate": "2024-01-01T00:00:00+00:00"}
+  ],
+  "Owner": {"DisplayName": "ops", "ID": "abc"}
+}

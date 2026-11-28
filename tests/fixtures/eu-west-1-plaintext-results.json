@@ -1,0 +1,20 @@
+{
+  "WorkGroup": {
+    "Name": "plaintext-results",
+    "State": "ENABLED",
+    "Configuration": {
+      "ResultConfiguration": {
+        "OutputLocation": "s3://athena-results-prod/plain/",
+        "ExpectedBucketOwner": "123456789012"
+      },
+      "EnforceWorkGroupConfiguration": true,
+      "PublishCloudWatchMetricsEnabled": true,
+      "BytesScannedCutoffPerQuery": 53687091200,
+      "RequesterPaysEnabled": false,
+      "EngineVersion": {
+        "SelectedEngineVersion": "AUTO",
+        "EffectiveEngineVersion": "Athena engine version 3"
+      }
+    }
+  }
+}

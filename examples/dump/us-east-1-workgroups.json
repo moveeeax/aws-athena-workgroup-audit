@@ -1,0 +1,44 @@
+{
+    "WorkGroup": {
+        "Name": "security-lake",
+        "State": "ENABLED",
+        "Configuration": {
+            "ResultConfiguration": {
+                "OutputLocation": "s3://athena-results-prod/security/",
+                "EncryptionConfiguration": {
+                    "EncryptionOption": "SSE_KMS"
+                },
+                "ExpectedBucketOwner": "123456789012"
+            },
+            "EnforceWorkGroupConfiguration": true,
+            "PublishCloudWatchMetricsEnabled": true,
+            "BytesScannedCutoffPerQuery": 10737418240,
+            "BytesScannedCutoffPerWorkGroup": 1099511627776,
+            "RequesterPaysEnabled": false,
+            "EngineVersion": {
+                "SelectedEngineVersion": "AUTO",
+                "EffectiveEngineVersion": "Athena engine version 3"
+            }
+        },
+        "Description": "KMS selected but the key was never filled in",
+        "CreationTime": "2025-05-04T12:00:00.000000+00:00"
+    }
+}
+{
+    "WorkGroup": {
+        "Name": "cost-explorer-exports",
+        "State": "ENABLED",
+        "Configuration": {
+            "EnforceWorkGroupConfiguration": true,
+            "PublishCloudWatchMetricsEnabled": true,
+            "BytesScannedCutoffPerQuery": 10737418240,
+            "RequesterPaysEnabled": false,
+            "EngineVersion": {
+                "SelectedEngineVersion": "AUTO",
+                "EffectiveEngineVersion": "Athena engine version 3"
+            }
+        },
+        "Description": "Enforced with no ResultConfiguration at all",
+        "CreationTime": "2025-09-15T10:21:33.117000+00:00"
+    }
+}

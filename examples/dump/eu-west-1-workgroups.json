@@ -1,0 +1,110 @@
+{
+    "WorkGroup": {
+        "Name": "primary",
+        "State": "ENABLED",
+        "Configuration": {
+            "ResultConfiguration": {
+                "OutputLocation": "s3://aws-athena-query-results-eu-west-1-123456789012/"
+            },
+            "EnforceWorkGroupConfiguration": false,
+            "PublishCloudWatchMetricsEnabled": false,
+            "RequesterPaysEnabled": false,
+            "EngineVersion": {
+                "SelectedEngineVersion": "AUTO",
+                "EffectiveEngineVersion": "Athena engine version 2"
+            }
+        },
+        "Description": "",
+        "CreationTime": "2021-03-02T11:41:07.981000+00:00"
+    }
+}
+{
+    "WorkGroup": {
+        "Name": "analytics-prod",
+        "State": "ENABLED",
+        "Configuration": {
+            "ResultConfiguration": {
+                "OutputLocation": "s3://athena-results-prod/analytics/",
+                "EncryptionConfiguration": {
+                    "EncryptionOption": "SSE_KMS",
+                    "KmsKey": "arn:aws:kms:eu-west-1:123456789012:key/1a2b3c4d-5e6f-4711-8899-aabbccddeeff"
+                },
+                "ExpectedBucketOwner": "123456789012"
+            },
+            "EnforceWorkGroupConfiguration": true,
+            "PublishCloudWatchMetricsEnabled": true,
+            "BytesScannedCutoffPerQuery": 53687091200,
+            "RequesterPaysEnabled": false,
+            "EngineVersion": {
+                "SelectedEngineVersion": "AUTO",
+                "EffectiveEngineVersion": "Athena engine version 3"
+            }
+        },
+        "Description": "Hardened: enforced, SSE_KMS with a CMK, 50 GB per-query ceiling",
+        "CreationTime": "2024-06-18T09:12:44.512000+00:00"
+    }
+}
+{
+    "WorkGroup": {
+        "Name": "adhoc-analysts",
+        "State": "ENABLED",
+        "Configuration": {
+            "ResultConfiguration": {
+                "OutputLocation": "s3://data-lake-scratch/athena/",
+                "EncryptionConfiguration": {
+                    "EncryptionOption": "SSE_S3"
+                }
+            },
+            "EnforceWorkGroupConfiguration": true,
+            "PublishCloudWatchMetricsEnabled": true,
+            "BytesScannedCutoffPerQuery": 536870912000,
+            "RequesterPaysEnabled": true,
+            "EngineVersion": {
+                "SelectedEngineVersion": "AUTO",
+                "EffectiveEngineVersion": "Athena engine version 3"
+            }
+        },
+        "Description": "Shared workgroup for ad-hoc exploration",
+        "CreationTime": "2023-11-02T16:02:10.004000+00:00"
+    }
+}
+{
+    "WorkGroup": {
+        "Name": "etl-spark",
+        "State": "ENABLED",
+        "Configuration": {
+            "ExecutionRole": "arn:aws:iam::123456789012:role/service-role/AWSAthenaSparkExecutionRole",
+            "CustomerContentEncryptionConfiguration": {
+                "KmsKey": "arn:aws:kms:eu-west-1:123456789012:key/9f8e7d6c-5b4a-4321-9876-fedcba987654"
+            },
+            "EnforceWorkGroupConfiguration": true,
+            "PublishCloudWatchMetricsEnabled": true,
+            "EngineVersion": {
+                "SelectedEngineVersion": "PySpark engine version 3",
+                "EffectiveEngineVersion": "PySpark engine version 3"
+            }
+        },
+        "Description": "Notebook workgroup, Spark calculation engine",
+        "CreationTime": "2025-02-20T08:30:00.000000+00:00"
+    }
+}
+{
+    "WorkGroup": {
+        "Name": "legacy-reporting",
+        "State": "DISABLED",
+        "Configuration": {
+            "ResultConfiguration": {
+                "OutputLocation": "s3://old-reports-bucket/athena/"
+            },
+            "EnforceWorkGroupConfiguration": false,
+            "PublishCloudWatchMetricsEnabled": false,
+            "RequesterPaysEnabled": false,
+            "EngineVersion": {
+                "SelectedEngineVersion": "Athena engine version 2",
+                "EffectiveEngineVersion": "Athena engine version 2"
+            }
+        },
+        "Description": "Decommissioned in 2024, configuration never removed",
+        "CreationTime": "2020-08-11T07:55:19.730000+00:00"
+    }
+}

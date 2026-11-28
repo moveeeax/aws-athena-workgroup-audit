@@ -1,0 +1,30 @@
+{
+  "WorkGroups": [
+    {
+      "State": "ENABLED",
+      "CreationTime": "2024-01-01T00:00:00+00:00",
+      "Configuration": {
+        "ResultConfiguration": {
+          "OutputLocation": "s3://athena-results-prod/x/",
+          "EncryptionConfiguration": {"EncryptionOption": "SSE_KMS", "KmsKey": "arn:aws:kms:x"},
+          "ExpectedBucketOwner": "123456789012"
+        },
+        "EnforceWorkGroupConfiguration": true,
+        "PublishCloudWatchMetricsEnabled": true,
+        "BytesScannedCutoffPerQuery": 10737418240,
+        "EngineVersion": {"EffectiveEngineVersion": "Athena engine version 3"}
+      }
+    },
+    {
+      "Name": "still-audited",
+      "State": "ENABLED",
+      "CreationTime": "2024-01-01T00:00:00+00:00",
+      "Configuration": {
+        "ResultConfiguration": {"OutputLocation": "s3://athena-results-prod/y/"},
+        "EnforceWorkGroupConfiguration": false,
+        "PublishCloudWatchMetricsEnabled": false,
+        "EngineVersion": {"EffectiveEngineVersion": "Athena engine version 3"}
+      }
+    }
+  ]
+}

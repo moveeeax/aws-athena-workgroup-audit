@@ -1,0 +1,35 @@
+{
+  "eu-central-1": {
+    "WorkGroup": {
+      "Name": "frankfurt",
+      "State": "ENABLED",
+      "Configuration": {
+        "ResultConfiguration": {"OutputLocation": "s3://de-results/athena/"},
+        "EnforceWorkGroupConfiguration": true,
+        "PublishCloudWatchMetricsEnabled": true,
+        "BytesScannedCutoffPerQuery": 10737418240,
+        "EngineVersion": {"EffectiveEngineVersion": "Athena engine version 3"}
+      }
+    }
+  },
+  "ap-southeast-2": {
+    "WorkGroups": [
+      {
+        "Name": "sydney",
+        "State": "ENABLED",
+        "CreationTime": "2025-01-01T00:00:00+00:00",
+        "Configuration": {
+          "ResultConfiguration": {
+            "OutputLocation": "s3://au-results/athena/",
+            "EncryptionConfiguration": {"EncryptionOption": "SSE_S3"},
+            "ExpectedBucketOwner": "123456789012"
+          },
+          "EnforceWorkGroupConfiguration": true,
+          "PublishCloudWatchMetricsEnabled": true,
+          "BytesScannedCutoffPerQuery": 10737418240,
+          "EngineVersion": {"EffectiveEngineVersion": "Athena engine version 3"}
+        }
+      }
+    ]
+  }
+}

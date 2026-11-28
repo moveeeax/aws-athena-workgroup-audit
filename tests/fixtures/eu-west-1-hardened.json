@@ -1,0 +1,25 @@
+{
+  "WorkGroup": {
+    "Name": "hardened",
+    "State": "ENABLED",
+    "Configuration": {
+      "ResultConfiguration": {
+        "OutputLocation": "s3://athena-results-prod/hardened/",
+        "EncryptionConfiguration": {
+          "EncryptionOption": "SSE_KMS",
+          "KmsKey": "arn:aws:kms:eu-west-1:123456789012:key/1a2b3c4d-5e6f-4711-8899-aabbccddeeff"
+        },
+        "ExpectedBucketOwner": "123456789012"
+      },
+      "EnforceWorkGroupConfiguration": true,
+      "PublishCloudWatchMetricsEnabled": true,
+      "BytesScannedCutoffPerQuery": 53687091200,
+      "BytesScannedCutoffPerWorkGroup": 1099511627776,
+      "RequesterPaysEnabled": false,
+      "EngineVersion": {
+        "SelectedEngineVersion": "AUTO",
+        "EffectiveEngineVersion": "Athena engine version 3"
+      }
+    }
+  }
+}
